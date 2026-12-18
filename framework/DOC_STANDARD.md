@@ -1,6 +1,6 @@
-# VibeQM documentation standard v0.4.3
+# VibeQM documentation standard v0.4.4
 
-Version 0.4.3, 2026-10-17. Part of the Vibe Quality Model: [vibeqm.com](https://vibeqm.com).
+Version 0.4.4, 2026-12-18. Part of the Vibe Quality Model: [vibeqm.com](https://vibeqm.com).
 
 It answers: **which documents does a project keep,
 where, in what shape, and how much of it can a project drop?** Process maturity
@@ -73,6 +73,10 @@ A project at a level must keep the documents marked for that level and below.
 | Risk classes for changes; threat model for each high-risk change | — | — | ✓ | ✓ | ✓ |
 | Model register: models and versions in use, and the checks run before each switch | — | — | ✓ | ✓ | ✓ |
 | Data boundary: what code and data may go to which AI company | — | — | ✓ | ✓ | ✓ |
+| Access register: people, AI agents, CI jobs and service accounts with production, data or release access; quarterly reviews | — | — | ✓ | ✓ | ✓ |
+| Vendor register: outside services that hold or receive code or data, the AI companies first | — | — | ✓ | ✓ | ✓ |
+| Data classification and retention, with encryption | — | — | ✓ | ✓ | ✓ |
+| Security contact (`SECURITY.md`) and customer incident notice | — | — | ✓ | ✓ | ✓ |
 | Gate proof record: when each automated check was seen catching a planted fault; from L3, the AI peer reviewer's planted-fault set and results, kept where the agent's session can't write | — | light | ✓ | ✓ | ✓ |
 | Lessons log: dated entries with what happened, why, and what will change | — | — | ✓ | ✓ | ✓ |
 | Metric definitions, if tailored from [the specification](VQM_SPEC.md) §8 | — | — | — | ✓ | ✓ |
