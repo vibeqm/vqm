@@ -33,9 +33,17 @@ whose facts are met, with reasons a person can check.
   session, and a named person who countersigns; say so at the end. Never call it an
   appraisal, a certification or "certified".
 
+## Running the tool
+
+`vibeqm-check` ships with these skills, in the **assess** skill's folder next to this one. Run that copy with Node.js 20 or
+later, from the root of the person's repository; nothing is downloaded or installed.
+In the commands below, replace `<this skill's folder>` with the full path of the
+folder this file is in. Where the tool's own output says to run `vibeqm-check`, in any
+form, use this copy.
+
 ## Steps
 
-1. From the repository root, run `npx --yes vibeqm-check@0.4.12 --json` and note the
+1. From the repository root, run `node "<this skill's folder>/../assess/vibeqm-check/dist/src/cli.js" --json` and note the
    level reached, the next level, and which gates are `met`.
 2. Take the questions below for the gates that are met, at the reached and the next
    level. Skip a gate whose facts are not met: its judgment can't help it yet.

@@ -23,13 +23,21 @@ that is how the person gets to see the list before you write.
   repository as it is (its build files, scripts, CI, README) or from the person's
   answer. Never invent a command, an environment, an owner or a past event.
 
+## Running the tool
+
+`vibeqm-check` ships with these skills, in the **assess** skill's folder next to this one. Run that copy with Node.js 20 or
+later, from the root of the person's repository; nothing is downloaded or installed.
+In the commands below, replace `<this skill's folder>` with the full path of the
+folder this file is in. Where the tool's own output says to run `vibeqm-check`, in any
+form, use this copy.
+
 ## Steps
 
 1. Work from the root of the git repository the person means (ask if it's unclear).
 2. Get the list, writing nothing:
 
    ```bash
-   npx --yes vibeqm-check@0.4.12 init < /dev/null
+   node "<this skill's folder>/../assess/vibeqm-check/dist/src/cli.js" init < /dev/null
    ```
 
    It prints "Will create:" and the files, then says nothing was written.
@@ -53,7 +61,7 @@ that is how the person gets to see the list before you write.
 4. On a yes, create them:
 
    ```bash
-   npx --yes vibeqm-check@0.4.12 init --yes
+   node "<this skill's folder>/../assess/vibeqm-check/dist/src/cli.js" init --yes
    ```
 
 5. Fill the blanks. List the `<...>` blanks left in the new files (init filled the
@@ -75,6 +83,6 @@ that is how the person gets to see the list before you write.
    a name. At Level 2 the plan is a head start; Level 3 requires every section.
 6. Check `.github/workflows/checks.yml` runs this project's real test and lint
    commands; adjust it to them, and say so.
-7. Run the **assess** skill (or `npx --yes vibeqm-check@0.4.12`) and report which
+7. Run the **assess** skill (or `node "<this skill's folder>/../assess/vibeqm-check/dist/src/cli.js"`) and report which
    gates the new files closed and which are still open. Remind the person that the
    files count once they're committed, and that committing is their call.

@@ -66,7 +66,8 @@ reads this repository.
 ### Other agents
 
 The skills are plain `SKILL.md` folders. Copy the four folders in
-[`plugins/vibeqm/skills/`](plugins/vibeqm/skills/) into the folder your agent reads:
+[`plugins/vibeqm/skills/`](plugins/vibeqm/skills/) together (they share the tool in
+`assess/`) into the folder your agent reads:
 
 | Agent | Folder in your repository |
 |:--|:--|
@@ -85,10 +86,10 @@ The skills read your repository and change nothing until you say yes; they never
 commit or push unless you ask.
 
 **What leaves your machine.** Nothing goes to us: no account, no telemetry, no server
-of ours. Two outside calls are made on your side: `npx` downloads `vibeqm-check` from
-the npm registry, and, if the GitHub CLI (`gh`) is logged in, `vibeqm-check` asks
-GitHub, read-only and with your own login, for the repository's CI runs and merged
-pull requests (`--offline` turns that off). The checks read your git history,
+of ours. The plugin carries its own copy of `vibeqm-check`, so nothing is downloaded
+when you use it. One outside call is made on your side: if the GitHub CLI (`gh`) is
+logged in, `vibeqm-check` asks GitHub, read-only and with your own login, for the
+repository's CI runs and merged pull requests (`--offline` turns that off). The checks read your git history,
 including commit authors' names and emails, on your machine. See
 [`PRIVACY.md`](PRIVACY.md).
 

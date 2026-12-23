@@ -13,5 +13,6 @@
   "globs": ["**/*.md"],
   // reviews/push/ holds the push-review records as the reviewer wrote them; editing
   // them to satisfy a linter would change the record.
-  "ignores": ["node_modules/**", "reviews/**"]
+  // The plugin's copy of vibeqm-check stays byte for byte as published on npm.
+  "ignores": ["node_modules/**", "reviews/**", "plugins/vibeqm/skills/assess/vibeqm-check/**"]
 }
