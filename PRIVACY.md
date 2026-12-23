@@ -13,8 +13,8 @@ nothing about you or your code.
   repository's CI runs and merged pull requests. Pass `--offline` to turn it off.
 - **Nothing changes without your yes.** The skills write files only after you agree,
   and never commit or push unless you ask.
-- **Nothing is downloaded when you use it.** The skills run the copy of `vibeqm-check`
-  that ships in the plugin. If you run the tool on its own with `npx vibeqm-check`,
-  npm downloads it from its registry under npm's own terms.
+- **Nothing is downloaded when you use it.** The skills run the `vibeqm-check`
+  you installed, and never install or update it themselves. When you install it, npm
+  downloads it from its registry under npm's own terms.
 
 Questions: open an issue at <https://github.com/vibeqm/vqm/issues>.
