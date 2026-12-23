@@ -3,7 +3,10 @@
 
 - every JSON manifest parses;
 - the plugin's version is the same in its three manifests and the Claude Code catalog;
-- the four skills pin the same vibeqm-check version, and each has a name and description;
+- the four skills run the plugin's own copy of vibeqm-check and download nothing, and
+  each has a name and description;
+- that copy is the version package.json records (CI compares it with npm:
+  tools/bundle_tool.py --check);
 Exit 1 with one line per problem.
 """
 import json, re, sys
@@ -44,31 +47,35 @@ for m, v in versions.items():
 if len(set(versions.values())) > 1:
     problems.append(f"plugin versions differ: {versions}")
 
-pins = {}
+skills = 0
 for skill in sorted((root / "plugins/vibeqm/skills").glob("*/SKILL.md")):
     text = skill.read_text()
     rel = skill.relative_to(root)
     front = re.match(r"---\n(.*?)\n---\n", text, re.S)
     if not front or not re.search(r"^name:\s*\S", front.group(1), re.M) or not re.search(r"^description:\s*\S", front.group(1), re.M):
         problems.append(f"{rel}: front matter needs name and description")
-    found = set(re.findall(r"vibeqm-check@(\d+\.\d+\.\d+)", text))
-    if not found:
-        problems.append(f"{rel}: no vibeqm-check@<version> pin")
-    pins[str(rel)] = found
-allpins = set().union(*pins.values()) if pins else set()
-if len(allpins) > 1:
-    problems.append(f"skills pin different vibeqm-check versions: {sorted(allpins)}")
+    skills += 1
+    if re.search(r"\b(npx|bunx|npm (i|install|exec)|pnpm dlx|yarn dlx)\b", text):
+        problems.append(f"{rel}: runs or installs a downloaded package; run the plugin's own copy")
+    runs = re.findall(r'node "<this skill\'s folder>/([^"]+)"', text)
+    if not runs:
+        problems.append(f"{rel}: no command that runs the plugin's copy of vibeqm-check")
+    for path in runs:
+        if not (skill.parent / path).is_file():
+            problems.append(f"{rel}: {path} does not exist")
+bundled = "?"
 try:
     declared = json.loads((root / "package.json").read_text())["devDependencies"]["vibeqm-check"]
-    if allpins and declared not in allpins:
-        problems.append(f"package.json records vibeqm-check {declared}, the skills pin {sorted(allpins)}")
+    bundled = json.loads((root / "plugins/vibeqm/skills/assess/vibeqm-check/package.json").read_text())["version"]
+    if declared != bundled:
+        problems.append(f"package.json records vibeqm-check {declared}, the plugin's copy is {bundled}")
 except Exception as e:  # noqa: BLE001
-    problems.append(f"package.json: no vibeqm-check version recorded ({e})")
-if len(pins) != 4:
-    problems.append(f"expected 4 skills, found {len(pins)}")
+    problems.append(f"vibeqm-check: version not recorded or no copy in the plugin ({e})")
+if skills != 4:
+    problems.append(f"expected 4 skills, found {skills}")
 
 for problem in problems:
     print(f"✗ {problem}")
 if problems:
     sys.exit(1)
-print(f"✓ manifests valid, plugin {next(iter(set(versions.values())), '?')}, skills pinned to vibeqm-check@{next(iter(allpins), '?')}")
+print(f"✓ manifests valid, plugin {next(iter(set(versions.values())), '?')}, skills run their own copy of vibeqm-check {bundled}")

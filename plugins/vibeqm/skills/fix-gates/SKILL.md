@@ -36,12 +36,20 @@ through them with the person, one gate at a time.
   ahead and still counts as reviewed. Never overrule on your own, and never ask the
   reviewer again about the same unchanged change: a second asking is not a review.
 
+## Running the tool
+
+`vibeqm-check` ships with these skills, in the **assess** skill's folder next to this one. Run that copy with Node.js 20 or
+later, from the root of the person's repository; nothing is downloaded or installed.
+In the commands below, replace `<this skill's folder>` with the full path of the
+folder this file is in. Where the tool's own output says to run `vibeqm-check`, in any
+form, use this copy.
+
 ## Steps
 
 1. From the repository root, run:
 
    ```bash
-   npx --yes vibeqm-check@0.4.12 --json
+   node "<this skill's folder>/../assess/vibeqm-check/dist/src/cli.js" --json
    ```
 
 2. If the repository has no `VibeQM/` folder, ask once, before any gate: "VibeQM

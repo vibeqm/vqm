@@ -32,16 +32,24 @@ runs it and explains the answer.
 - **Report what the tool found.** Don't round up: "not visible" is not met, and
   "partly" is not met.
 
+## Running the tool
+
+`vibeqm-check` ships with these skills, in this folder. Run that copy with Node.js 20 or
+later, from the root of the person's repository; nothing is downloaded or installed.
+In the commands below, replace `<this skill's folder>` with the full path of the
+folder this file is in. Where the tool's own output says to run `vibeqm-check`, in any
+form, use this copy.
+
 ## Steps
 
 1. Work from the root of the git repository the person means (ask if it's unclear).
 2. Run the checks as JSON:
 
    ```bash
-   npx --yes vibeqm-check@0.4.12 --json
+   node "<this skill's folder>/vibeqm-check/dist/src/cli.js" --json
    ```
 
-   It needs Node.js 20 or later and git. If the GitHub CLI (`gh`) is logged in, the
+   It needs git. If the GitHub CLI (`gh`) is logged in, the
    tool asks GitHub, read-only and with the person's own login, for CI runs and merged
    pull requests; add `--offline` if they don't want that. The tool sends nothing to
    VibeQM.
