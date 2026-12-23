@@ -1,6 +1,6 @@
-# VibeQM assessor procedure v0.4.11
+# VibeQM assessor procedure v0.4.12
 
-Version 0.4.11, 2026-11-23. Part of the Vibe Quality Model: [vibeqm.com](https://vibeqm.com).
+Version 0.4.12, 2026-12-18. Part of the Vibe Quality Model: [vibeqm.com](https://vibeqm.com).
 
 The Vibe Quality Model is assessed by AI. This file is the assessor: a procedure
 that any capable coding agent (Claude Code, Codex, Gemini CLI, Copilot agent…)
@@ -115,6 +115,10 @@ Give the agent this instruction from the repository root:
 | 3 | Reviewer proven | The AI peer reviewer's current model and version have a record of catching a planted-fault set (at least five known-bad changes across standard and high risk, including a weakened test and a prompt-injection case), planted by a person or the harness, rotated, and re-run at the last reviewer change; the record is written where the agent's session can't edit it. Without a passing record, its reviews don't count as peer reviews | Were the faults realistic, or easy to spot? |
 | 3 | Data boundary | A written list of what code and data may go to which AI company; secrets and personal data excluded (Level 3 only) | Does anything in the repository or its agent settings send secrets or personal data to a model (an MCP server with database access, logs pasted into prompts)? |
 | 3 | AI budget | The standard states a monthly or per-task AI budget, where it is enforced (a provider spending cap, a key's limit, a plan) and who is told when it is reached | Is the limit enforced somewhere, or only written? |
+| 3 | Access register | A register lists every person, AI agent, CI job and service account that can reach production, customer data or the release channel, with what each can do; people use a second factor; agent and CI keys are scoped and expire or are rotated on the stated schedule; a review at least every quarter is recorded, with what it removed; access ends within the stated time when a person leaves or an agent's work ends | Does the register match the access the repository's configuration shows (deploy keys, CI secrets, publish tokens, the agent's settings and tool servers)? Compare names and scopes only; never open a secret's value. |
+| 3 | Vendor register | Every outside service that holds or receives the product's code or data is listed, the AI companies first, with what reaches it, its independent security report or the reason there is none, and whether it may train on the data | Is any service that receives code or data (a tool server, an analytics script, a logging or error service) missing from it? |
+| 3 | Data classification and retention | The standard names the kinds of data the product keeps, where each lives, how long it is kept and how it is deleted, and that confidential and personal data are encrypted in transit and at rest; or it says the product keeps none | Does the code keep any data the classification doesn't name, or keep it longer than it says? |
+| 3 | Security contact | A `SECURITY.md` or equivalent says how to report a vulnerability; where the product has customers, it says how and how fast they are told about an incident that affects their data | — |
 | 3 | Guardrail changes approved | Every sampled change to rules files, hooks, CI configuration or agent settings was approved by a person, not its author when the author is a person | — |
 | 3 | Agent plug-ins and tools | Outside plug-ins, tool servers and skills are pinned, to a commit hash or checksum where the source offers one, and were added as high-risk changes | — |
 | 3 | Parallel agents and rollback | Agents work on separate branches through the same checks; a rollback of a single change has been tried | — |

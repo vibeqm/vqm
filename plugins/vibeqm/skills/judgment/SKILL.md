@@ -69,6 +69,9 @@ whose facts are met, with reasons a person can check.
 | Reviewer proven | Were the planted faults realistic, or easy to spot? |
 | Data boundary | Does anything in the repository or its agent settings send secrets or personal data to a model (an MCP server with database access, logs pasted into prompts)? |
 | AI budget | Is the limit enforced somewhere (a provider's spending cap, a key's limit, a plan), or only written? |
+| Access register | Does the register match the access the repository's configuration shows (deploy keys, CI secrets, publish tokens, the agent's settings and tool servers)? Compare names and scopes only; never open a secret's value. |
+| Vendor register | Is any service that receives code or data (a tool server, an analytics script, a logging or error service) missing from it? |
+| Data classification and retention | Does the code keep any data the classification doesn't name, or keep it longer than it says? |
 | Requirements management | Is the traceability current for the sampled changes? |
 | Requirement visualizations | Do the diagrams match the code? |
 | Decision records with options | Do the weights and scores reflect the project, or were they filled in to justify a choice already made? |

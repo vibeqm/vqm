@@ -1,6 +1,6 @@
-# The Vibe Quality Model (VibeQM): specification v0.4.11
+# The Vibe Quality Model (VibeQM): specification v0.4.12
 
-Version 0.4.11, 2026-11-23. Part of the Vibe Quality Model: [vibeqm.com](https://vibeqm.com).
+Version 0.4.12, 2026-12-18. Part of the Vibe Quality Model: [vibeqm.com](https://vibeqm.com).
 
 The definition of the model: the five levels, the autonomy each one earns, the
 evidence rules and what each level requires. The assessor procedure
@@ -302,6 +302,23 @@ The agent keeps these from the first day, with no extra work for the person:
   recommendation involved). The agent writes them; the person never has to.
 - Critical-rules table, risk-class definitions, model register, gate proof record,
   data boundary (secrets and personal data never go to an AI company).
+- **An access register**: every person, AI agent, CI job and service
+  account that can reach production, customer data or the release channel (a package
+  registry, an app store, a publishing account), with what it can do and why. People
+  sign in with a second factor; agent and CI keys are scoped to their task and expire
+  or are rotated on a schedule the standard states. For a product with no live
+  service, production is the release channel.
+- **A vendor register**: every outside service that holds or receives the
+  product's code or data, the AI companies first: what reaches it, its independent
+  security report (a SOC 2 report or an equivalent) or the reason there is none, and
+  whether it may train on the data. The data boundary is its AI part.
+- **Data classification and retention**: the kinds of data the product
+  keeps (public, internal, confidential, personal), where each lives, how long it is
+  kept and how it is deleted; confidential and personal data encrypted in transit and
+  at rest. A product that keeps no such data says so.
+- **A security contact**: a `SECURITY.md` or equivalent saying how to report
+  a vulnerability and, where the product has customers, how and how fast they are told
+  about an incident that affects their data.
 - **An AI budget**: a monthly or per-task limit on AI spending, where it is
   enforced (the provider's spending cap, a key's limit, a plan) and who is told when
   it is reached.
@@ -341,7 +358,12 @@ The agent keeps these from the first day, with no extra work for the person:
 - **Release management:** versioned releases, changelog and release notes, a
   rollback the team has actually tried.
 - **Operations:** monitoring, logging and alerting in production; a defined incident
-  response; backups with tested restores.
+  response, including the notice to affected customers the security contact states;
+  backups with tested restores.
+- **Access control**: the access register reviewed at least every quarter,
+  the review recorded with what was removed; access ends within a stated time
+  (default one working day) when a person leaves or an agent's work ends. The agent's
+  own keys are in the register like anyone's.
 - **Standard and audit:** an audit that can fail runs at least monthly, unless the
   standard states another cadence, and shows every project follows the standard.
 - **Critical rules enforced** by hooks, blocking checks or permissions (§7).
@@ -529,6 +551,7 @@ records why; without that record, the numbers earn no autonomy that month.
 |:--|:--|:--|
 | Code and data sent to AI companies | A written **data boundary**: which code and data may go to which AI company, and under what terms. Secrets and personal data never do | 3 |
 | Agent plug-ins and tools | Plug-ins, tool servers (MCP) and skills from outside the team are treated as dependencies: pinned (to a commit hash or checksum where the source offers one), reviewed, and added only as high-risk changes | 3 |
+| Agent credentials | Every key an AI agent or CI job holds is in the access register, scoped to its task, expiring or rotated, and revoked when the work ends | 3 |
 | AI spending | A stated budget, where it is enforced, and who is told when it is reached; from Level 4, cost per merged change tracked and the budget read by the automatic stop | 3 |
 | The agent's own guardrails | Rules files, hooks, CI configuration and agent settings change only with a person's approval | 3 |
 | Several agents in parallel | Each agent works on its own branch; every change goes through the same checks; no two agents change the same area at once without a person deciding the order | 3 |
@@ -580,7 +603,7 @@ Model.
    pinning; trials before switching; portability.
 7. **Security and supply chain** — security review before push, scanning, threat
    models, secrets, data boundary, agent plug-ins, licensing, platform and
-   dependency currency.
+   dependency currency, access control, vendors, data retention.
 8. **Agent permissions and safety** — least access, sandboxes, irreversible actions,
    prompt injection.
 9. **Operations** — monitoring, incident response, postmortems, backups.
