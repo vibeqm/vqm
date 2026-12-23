@@ -55,7 +55,7 @@ for skill in sorted((root / "plugins/vibeqm/skills").glob("*/SKILL.md")):
     if not front or not re.search(r"^name:\s*\S", front.group(1), re.M) or not re.search(r"^description:\s*\S", front.group(1), re.M):
         problems.append(f"{rel}: front matter needs name and description")
     skills += 1
-    if re.search(r"\b(npx|bunx|npm (i|install|exec)|pnpm dlx|yarn dlx)\b", text):
+    if re.search(r"\b(npx|bunx|npm (i|ci|install|exec)|(pnpm|yarn|bun) (add|dlx|install))\b", text):
         problems.append(f"{rel}: runs or installs a downloaded package; run the plugin's own copy")
     runs = re.findall(r'node "<this skill\'s folder>/([^"]+)"', text)
     if not runs:
