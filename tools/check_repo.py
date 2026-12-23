@@ -3,13 +3,12 @@
 
 - every JSON manifest parses;
 - the plugin's version is the same in its three manifests and the Claude Code catalog;
-- the four skills run the plugin's own copy of vibeqm-check and download nothing, and
-  each has a name and description;
-- that copy is the version package.json records (CI compares it with npm:
-  tools/bundle_tool.py --check);
+- the four skills use the installed vibeqm-check, run no script and download nothing,
+  and each has a name and description;
+- the plugin holds only file types the plugin directory takes from everyone;
 Exit 1 with one line per problem.
 """
-import json, re, sys
+import json, re, subprocess, sys
 from pathlib import Path
 
 root = Path(__file__).resolve().parent.parent
@@ -56,21 +55,22 @@ for skill in sorted((root / "plugins/vibeqm/skills").glob("*/SKILL.md")):
         problems.append(f"{rel}: front matter needs name and description")
     skills += 1
     if re.search(r"\b(npx|bunx|npm (i|ci|install|exec)|(pnpm|yarn|bun) (add|dlx|install))\b", text):
-        problems.append(f"{rel}: runs or installs a downloaded package; run the plugin's own copy")
-    runs = re.findall(r'node "<this skill\'s folder>/([^"]+)"', text)
-    if not runs:
-        problems.append(f"{rel}: no command that runs the plugin's copy of vibeqm-check")
-    for path in runs:
-        if not (skill.parent / path).is_file():
-            problems.append(f"{rel}: {path} does not exist")
-bundled = "?"
+        problems.append(f"{rel}: runs or installs a downloaded package; use the installed vibeqm-check")
+    if re.search(r'\bnode +["\'./<$]', text):
+        problems.append(f"{rel}: runs a script; the skills use the installed vibeqm-check")
+    if "command -v vibeqm-check" not in text:
+        problems.append(f"{rel}: does not check that vibeqm-check is installed")
+# The plugin directory takes only these file types from an organization that isn't Verified.
+tracked = subprocess.run(["git", "ls-files", "--", "plugins/vibeqm"], cwd=root, capture_output=True, text=True, check=True).stdout.split("\n")
+for f in filter(None, tracked):
+    name = f.rsplit("/", 1)[-1]
+    if name in ("CLAUDE.md", "CLAUDE.local.md", "AGENTS.md") or not re.search(r"\.(md|txt|json|ya?ml|png|jpe?g|gif|webp|ico)$", name):
+        problems.append(f"{f}: a file the plugin directory refuses")
 try:
-    declared = json.loads((root / "package.json").read_text())["devDependencies"]["vibeqm-check"]
-    bundled = json.loads((root / "plugins/vibeqm/skills/assess/vibeqm-check/package.json").read_text())["version"]
-    if declared != bundled:
-        problems.append(f"package.json records vibeqm-check {declared}, the plugin's copy is {bundled}")
+    tested = json.loads((root / "package.json").read_text())["devDependencies"]["vibeqm-check"]
 except Exception as e:  # noqa: BLE001
-    problems.append(f"vibeqm-check: version not recorded or no copy in the plugin ({e})")
+    tested = "?"
+    problems.append(f"package.json: no vibeqm-check version recorded ({e})")
 if skills != 4:
     problems.append(f"expected 4 skills, found {skills}")
 
@@ -78,4 +78,4 @@ for problem in problems:
     print(f"✗ {problem}")
 if problems:
     sys.exit(1)
-print(f"✓ manifests valid, plugin {next(iter(set(versions.values())), '?')}, skills run their own copy of vibeqm-check {bundled}")
+print(f"✓ manifests valid, plugin {next(iter(set(versions.values())), '?')}, skills use the installed vibeqm-check (tested with {tested})")

@@ -38,18 +38,19 @@ through them with the person, one gate at a time.
 
 ## Running the tool
 
-`vibeqm-check` ships with these skills, in the **assess** skill's folder next to this one. Run that copy with Node.js 20 or
-later, from the root of the person's repository; nothing is downloaded or installed.
-In the commands below, replace `<this skill's folder>` with the full path of the
-folder this file is in. Where the tool's own output says to run `vibeqm-check`, in any
-form, use this copy.
+The skills use the person's own installed `vibeqm-check`. Check for it first with
+`command -v vibeqm-check`. If it isn't there, stop and tell the person: the tool is
+free and open source, and <https://www.npmjs.com/package/vibeqm-check> says how to
+install it. Installing it is their step: don't install or download it for them, and
+don't estimate a result without it. Carry on once it is there. Where the tool's own
+output names another way to run it, use the installed command.
 
 ## Steps
 
 1. From the repository root, run:
 
    ```bash
-   node "<this skill's folder>/../assess/vibeqm-check/dist/src/cli.js" --json
+   vibeqm-check --json
    ```
 
 2. If the repository has no `VibeQM/` folder, ask once, before any gate: "VibeQM

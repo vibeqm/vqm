@@ -7,13 +7,12 @@ the VibeQM plugin.
 - `framework/` is written by the maintainer's export script from the model's working
   copies (a new framework version arrives as one export commit); never edit those files
   by hand. Changes to the model go through an issue ("model feedback").
-- The four skills in `plugins/vibeqm/skills/` run the copy of `vibeqm-check` in
-  `skills/assess/vibeqm-check/`; they download nothing, because the plugin directory
-  holds plugins that run a package from npm. Never edit the copy by hand. For a new
-  version: set it in `package.json`, run `npm install --package-lock-only`, then
-  `python3 tools/bundle_tool.py` (CI compares the copy with npm). When the copy or a
-  skill changes, bump `version` in the three plugin manifests and in
-  `.claude-plugin/marketplace.json` together (`make check` refuses a mismatch).
+- The four skills in `plugins/vibeqm/skills/` use the `vibeqm-check` the person
+  installed; they run no script and download nothing, and the plugin holds no code. The
+  plugin directory takes scripts and packages only from Verified organizations
+  (`make check` refuses both). `package.json` records the version the skills are tested
+  with (then `npm install --package-lock-only`). When a skill changes, bump `version` in
+  the three plugin manifests and in `.claude-plugin/marketplace.json` together.
 - Templates in `templates/level-2/` are starter files with blanks; vibeqm-check bundles a
   copy, so a template change is made here first and then synced there.
 - Wording: "assessment" and "self-assessed", never "appraisal", "certified" or

@@ -12,8 +12,6 @@ jobs:
         with:
           node-version: 22
       - run: make check MDL="npx --yes markdownlint-cli2@0.23.3"
-      - name: the plugin's copy of vibeqm-check equals the published npm package
-        run: python3 tools/bundle_tool.py --check
   security:
     # Secret scanning and static security analysis on every change. Read-only token;
     # gitleaks verified against its published checksum, semgrep pinned to an exact version.

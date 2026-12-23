@@ -25,6 +25,12 @@ Four skills over `vibeqm-check`, so your agent does the practice with you (in Co
 | `/vibeqm:fix-gates` | Closes the next level's open gates one at a time, asking before each change |
 | `/vibeqm:judgment` | Answers the assessor's judgment questions: is the evidence real practice or only paperwork? |
 
+First install the tool the skills use, once per machine (Node.js 20 or later):
+
+```text
+npm install -g vibeqm-check
+```
+
 Install it in Claude Code:
 
 ```text
@@ -66,8 +72,7 @@ reads this repository.
 ### Other agents
 
 The skills are plain `SKILL.md` folders. Copy the four folders in
-[`plugins/vibeqm/skills/`](plugins/vibeqm/skills/) together (they share the tool in
-`assess/`) into the folder your agent reads:
+[`plugins/vibeqm/skills/`](plugins/vibeqm/skills/) into the folder your agent reads:
 
 | Agent | Folder in your repository |
 |:--|:--|
@@ -86,8 +91,8 @@ The skills read your repository and change nothing until you say yes; they never
 commit or push unless you ask.
 
 **What leaves your machine.** Nothing goes to us: no account, no telemetry, no server
-of ours. The plugin carries its own copy of `vibeqm-check`, so nothing is downloaded
-when you use it. One outside call is made on your side: if the GitHub CLI (`gh`) is
+of ours. The skills run the `vibeqm-check` you installed and download nothing
+themselves. One outside call is made on your side: if the GitHub CLI (`gh`) is
 logged in, `vibeqm-check` asks GitHub, read-only and with your own login, for the
 repository's CI runs and merged pull requests (`--offline` turns that off). The checks read your git history,
 including commit authors' names and emails, on your machine. See
