@@ -56,7 +56,7 @@ for skill in sorted((root / "plugins/vibeqm/skills").glob("*/SKILL.md")):
     skills += 1
     if re.search(r"\b(npx|bunx|npm (i|ci|install|exec)|(pnpm|yarn|bun) (add|dlx|install))\b", text):
         problems.append(f"{rel}: runs or installs a downloaded package; use the installed vibeqm-check")
-    if re.search(r'\bnode +["\'./<$]', text):
+    if re.search(r'\bnode +(["\'./<$]|\S+\.[cm]?js\b)', text):
         problems.append(f"{rel}: runs a script; the skills use the installed vibeqm-check")
     if "command -v vibeqm-check" not in text:
         problems.append(f"{rel}: does not check that vibeqm-check is installed")
